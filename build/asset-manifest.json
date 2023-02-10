@@ -1,21 +1,19 @@
 {
   "files": {
-    "main.css": "/static/css/main.875b101f.css",
-    "main.js": "/static/js/main.73354850.js",
+    "main.css": "/static/css/main.d3a98191.css",
+    "main.js": "/static/js/main.fbe844e9.js",
     "static/media/profile.jpg": "/static/media/profile.65823e3df9f8a3598b76.jpg",
     "static/media/project3.jpg": "/static/media/project3.dbc90e862640341af873.jpg",
     "static/media/Enterprise.png": "/static/media/Enterprise.f5027614baa0562dd65e.png",
     "static/media/node.png": "/static/media/node.2adb14a81ba84a99e203.png",
     "static/media/project2.jpg": "/static/media/project2.53a456b315206c4edc59.jpg",
-    "static/media/logo.svg": "/static/media/logo.0bad282e338a9971ebc84d7e1098fd15.svg",
     "static/media/project1.jpg": "/static/media/project1.b2e4b2b2ca6014807328.jpg",
-    "static/media/logo2.svg": "/static/media/logo2.8748cd4b53ed338faabde58af993f30a.svg",
     "index.html": "/index.html",
-    "main.875b101f.css.map": "/static/css/main.875b101f.css.map",
-    "main.73354850.js.map": "/static/js/main.73354850.js.map"
+    "main.d3a98191.css.map": "/static/css/main.d3a98191.css.map",
+    "main.fbe844e9.js.map": "/static/js/main.fbe844e9.js.map"
   },
   "entrypoints": [
-    "static/css/main.875b101f.css",
-    "static/js/main.73354850.js"
+    "static/css/main.d3a98191.css",
+    "static/js/main.fbe844e9.js"
   ]
 }
