@@ -5,6 +5,7 @@
 
 body {
   background-color: #191919;
+  color: rgb(204 204 204 / var(--tw-text-opacity))
 }
 
 .max-width {
