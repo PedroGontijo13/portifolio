@@ -15,9 +15,9 @@ function Header() {
         <NavLink to="/">
           <img className="w-40" src={logos.logogradient} alt="logo" />
         </NavLink>
-        <div onClick={toggleClass} className="dark:text-light-heading cursor-pointer">
+        <div onClick={toggleClass} className="cursor-pointer white-color">
           <svg
-            className="dark:stroke-white md:hidden"
+            className="md:hidden white-color"
             width="25"
             height="20"
             viewBox="0 0 16 13"

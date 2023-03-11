@@ -41,3 +41,6 @@ body {
 body::-webkit-scrollbar {
   display: none;
 }
+.white-color {
+  color: white !important;
+}
