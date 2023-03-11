@@ -23,6 +23,17 @@ body {
 .text-content {
   @apply dark:text-light-content;
 }
+
+.text-center {
+  text-align: center;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 body {
   overflow-x: hidden;
 }
