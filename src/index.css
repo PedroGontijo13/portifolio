@@ -42,5 +42,6 @@ body::-webkit-scrollbar {
   display: none;
 }
 .white-color {
+  stroke: white !important;
   color: white !important;
 }
