@@ -7,6 +7,8 @@ module.exports = {
       },
       colors: {
         "light-content": "#A7A7A7",
+        "dark-heading": "#1f2428",
+        "dark-content": "#666666",
         "light-heading": "#CCCCCC",
         "dark-mode": "#191919",
         "dark-card": "#363636",
