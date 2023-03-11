@@ -23,7 +23,7 @@ function Project({
           {title}
         </h1>
         <p className="text-content pt-4 font-light">{description}</p>
-        <h3 className="text-dark-heading dark:text-light-heading font-medium pt-4">
+        <h3 className="dark:text-light-heading font-medium pt-4">
           Tech Stack : <span className="font-light">{techstack}</span>
         </h3>
         <div className="flex justify-between items-center mt-5">

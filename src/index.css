@@ -21,7 +21,7 @@ body {
   @apply pt-28 xl:pt-28 2xl:pt-44;
 }
 .text-content {
-  @apply dark:text-light-content text-dark-content;
+  @apply dark:text-light-content;
 }
 body {
   overflow-x: hidden;
