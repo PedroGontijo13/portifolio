@@ -45,3 +45,6 @@ body::-webkit-scrollbar {
   stroke: white !important;
   color: white !important;
 }
+.margin-top{
+  margin-top: 10%;
+}
