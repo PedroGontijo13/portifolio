@@ -8,7 +8,7 @@ import Projects from "./Pages/Projects";
 import Technologies from "./Pages/Technologies";
 function App() {
   return (
-    <body className="dark:bg-dark-mode">
+    <div className="dark:bg-dark-mode">
       <Router>
         <Header />
         <Routes>
@@ -20,7 +20,7 @@ function App() {
         </Routes>
         <Footer />
       </Router>
-    </body>
+    </div>
   );
 }
 export default App;

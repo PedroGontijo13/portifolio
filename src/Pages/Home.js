@@ -7,7 +7,8 @@ function Home() {
   const h11 = useRef();
   const h12 = useRef();
   const h13 = useRef();
-  const myimageref = useRef();
+  const imgRef = useRef();
+
   useEffect(() => {
     const tl = gsap.timeline();
     tl.from(
@@ -44,7 +45,7 @@ function Home() {
         "<"
       )
       .from(
-        myimageref.current,
+        imgRef.current,
         {
           x: "200%",
           delay: 0.5,
@@ -80,7 +81,8 @@ function Home() {
       </div>
       <div className="mt-5 md:mt-0 center">
         <img
-          class="w-1/2 md:ml-auto"
+          ref={imgRef}
+          className="w-1/2 md:ml-auto"
           src={img}
           alt="profile pic"
         />
