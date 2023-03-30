@@ -1,9 +1,5 @@
-// Enter all your detials in this file
-// Logo images
 import enterprise from "./assets/Enterprise.png";
-// Profile Image
 import profile from "./assets/profile.jpg";
-// Tech stack images
 import html from "./assets/techstack/html.png";
 import css from "./assets/techstack/css.png";
 import sass from "./assets/techstack/sass.png";
@@ -19,18 +15,15 @@ import git from "./assets/techstack/git.png";
 import npm from "./assets/techstack/npm.png";
 import postman from "./assets/techstack/postman.png";
 import figma from "./assets/techstack/figma.png";
-// Porject Images
 import projectImage1 from "./assets/projects/project1.jpg";
 import projectImage2 from "./assets/projects/project2.jpg";
 import projectImage3 from "./assets/projects/project3.jpg";
 
-// Logos
 export const logos = {
   logogradient: enterprise,
   logo: enterprise,
 };
 
-// Enter your Personal Details here
 export const personalDetails = {
   name: "Pedro Gontijo",
   tagline: "I'm a passionate full-stack developer",
@@ -38,7 +31,6 @@ export const personalDetails = {
   about: `Hello 👋, I'm Pedro Gontijo A passionate full-stack developer from Brazil living in Canada studying Web Development. Started self-taught studies in 2019 with a main focus on the web, starting with html and javascript. Currently I develop interfaces mainly with ReactJS and NodeJS. Mainly focused on the front end.`,
 };
 
-// Enter your Social Media URLs here
 export const socialMediaUrl = {
   linkdein: "https://www.linkedin.com/in/pedro-tolentino-b08989204/",
   github: "https://github.com/PedroGontijo13",
@@ -46,7 +38,6 @@ export const socialMediaUrl = {
   instagram: "https://www.instagram.com/pedrtolentino",
 };
 
-// Enter your Work Experience here
 export const workDetails = [
   {
     Position: "Hardware Maintenance",
@@ -57,8 +48,6 @@ export const workDetails = [
   },
 ];
 
-
-// Enter your Education Details here
 export const eduDetails = [
   {
     Position: "Frontend Development",
@@ -83,7 +72,6 @@ export const eduDetails = [
   },
 ];
 
-// Tech Stack and Tools
 export const techStackDetails = {
   html: html,
   css: css,
@@ -102,7 +90,6 @@ export const techStackDetails = {
   figma: figma,
 };
 
-// Enter your Project Details here
 export const projectDetails = [
   {
     title: "Database - Crud",
@@ -131,7 +118,6 @@ export const projectDetails = [
   },
 ];
 
-// Enter your Contact Details here
 export const contactDetails = {
   email: "pedrotolentino2002@gmail.com",
   phone: "+1 (236)-514-7081",
