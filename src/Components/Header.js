@@ -15,9 +15,9 @@ function Header() {
         <NavLink to="/">
           <img className="w-40" src={logos.logogradient} alt="logo" />
         </NavLink>
-        <div onClick={toggleClass} className="cursor-pointer white-color">
+        <div onClick={toggleClass} className="cursor-pointer">
           <svg
-            className="md:hidden white-color"
+            className="stroke-dark-heading dark:stroke-white md:hidden"
             width="25"
             height="20"
             viewBox="0 0 16 13"
@@ -33,7 +33,11 @@ function Header() {
           </svg>
         </div>
       </div>
-      <nav className={` ${!isOpen ? "hidden" : null} text-center md:flex justify-between`}>
+      <nav
+        className={` ${
+          !isOpen ? "hidden" : null
+        } text-center md:flex justify-between`}
+      >
         <ul className="dark:text-light-content font-medium md:flex items-center md:space-x-5 md:mr-10">
           <li className="pb-1 md:pb-0">
             <NavLink to="/" onClick={toggleClass}>
@@ -65,7 +69,7 @@ function Header() {
           <li>
             <a href={twitter} target="_blank" rel="noreferrer noopener">
               <svg
-                className="dark:fill-light-heading"
+                className="dark:fill-light-heading fill-dark-heading"
                 width="32"
                 height="32"
                 viewBox="0 0 32 32"
@@ -79,7 +83,7 @@ function Header() {
           <li>
             <a href={linkdein} target="_blank" rel="noreferrer noopener">
               <svg
-                className="dark:fill-light-heading"
+                className="dark:fill-light-heading fill-dark-heading"
                 width="30"
                 height="30"
                 viewBox="0 0 30 30"
@@ -93,7 +97,7 @@ function Header() {
           <li>
             <a href={github} target="_blank" rel="noreferrer noopener">
               <svg
-                className="dark:fill-light-heading"
+                className="dark:fill-light-heading fill-dark-heading"
                 width="30"
                 height="30"
                 viewBox="0 0 30 30"

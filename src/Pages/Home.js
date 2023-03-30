@@ -82,8 +82,7 @@ function Home() {
         <img
           class="w-1/2 md:ml-auto"
           src={img}
-          alt="John Doe"
-          style={{border: '2px solid #333333', borderRadius: '100%'}}
+          alt="profile pic"
         />
       </div>
     </main>

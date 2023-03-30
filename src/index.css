@@ -3,11 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #191919;
-  color: rgb(204 204 204);
-}
-
 .max-width {
   @apply lg:mx-auto lg:px-24 xl:px-48 px-5;
 }
@@ -45,6 +40,10 @@ body::-webkit-scrollbar {
   stroke: white !important;
   color: white !important;
 }
-.margin-top{
+.margin-top {
   margin-top: 10%;
+}
+.img-border {
+  border: 2px solid rgb(51, 51, 51);
+  border-radius: 100%;
 }
