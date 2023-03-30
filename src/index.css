@@ -16,19 +16,8 @@
   @apply pt-28 xl:pt-28 2xl:pt-44;
 }
 .text-content {
-  @apply dark:text-light-content;
+  @apply dark:text-light-content text-dark-content;
 }
-
-.text-center {
-  text-align: center;
-}
-
-.center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 body {
   overflow-x: hidden;
 }
@@ -46,4 +35,9 @@ body::-webkit-scrollbar {
 .img-border {
   border: 2px solid rgb(51, 51, 51);
   border-radius: 100%;
+}
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
