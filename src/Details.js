@@ -16,7 +16,7 @@ import npm from "./assets/techstack/npm.png";
 import postman from "./assets/techstack/postman.png";
 import figma from "./assets/techstack/figma.png";
 import projectImage1 from "./assets/projects/project1.jpg";
-import projectImage2 from "./assets/projects/project2.jpg";
+import project2 from "./assets/projects/project2.png";
 import projectImage3 from "./assets/projects/project3.jpg";
 
 export const logos = {
@@ -102,7 +102,7 @@ export const projectDetails = [
   },
   {
     title: "Rick and Morty",
-    image: projectImage2,
+    image: project2,
     description: `Page that takes Rick and Morty cartoon information and store it using Redux.`,
     techstack: "ReactJs, Css3, Redux, StyledComponents",
     previewLink: "https://meek-unicorn-69b3ba.netlify.app/",
