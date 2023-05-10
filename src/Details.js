@@ -106,7 +106,7 @@ export const projectDetails = [
     description: `Page that takes Rick and Morty cartoon information and store it using Redux.`,
     techstack: "ReactJs, Css3, Redux, StyledComponents",
     previewLink: "https://meek-unicorn-69b3ba.netlify.app/",
-    githubLink: "https://github.com/PedroGontijo13/ReactCalculator",
+    githubLink: "https://github.com/PedroGontijo13/RickAndMorty",
   },
   {
     title: "React Movies",
