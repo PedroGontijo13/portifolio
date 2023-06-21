@@ -18,6 +18,9 @@ import figma from "./assets/techstack/figma.png";
 import projectImage1 from "./assets/projects/project1.jpg";
 import project2 from "./assets/projects/project2.png";
 import projectImage3 from "./assets/projects/project3.jpg";
+import camilaoImg from "./assets/projects/camilao-sc.png";
+import headphoneImg from "./assets/projects/headphoneimg.png";
+import fruitShopImg from "./assets/projects/fruit-shop.png";
 
 export const logos = {
   logogradient: enterprise,
@@ -91,6 +94,32 @@ export const techStackDetails = {
 };
 
 export const projectDetails = [
+  {
+    title: "Fruit Shop",
+    image: fruitShopImg,
+    description: `Next13 full stack e-commerce fruit-shop store.`,
+    techstack: "ReactJs, NextJs, Stripe, Zustand, TailWindCss",
+    previewLink: "https://gontijos-fruits.vercel.app/",
+    githubLink: "https://github.com/PedroGontijo13/portifolio",
+  },
+  {
+    title: "JSM Headphones",
+    image: headphoneImg,
+    description: `Next13 full stack e-commerce headphones store.`,
+    techstack: "ReactJs, NextJs, Stripe",
+    previewLink:
+      "https://ecommerce-sanity-stripe-main-r1gahvsam-pedrogontijo13.vercel.app/",
+    githubLink:
+      "https://github.com/PedroGontijo13/ecommerce_sanity_stripe-main",
+  },
+  {
+    title: "Camilao Landing Page",
+    image: camilaoImg,
+    description: `Landing page to sell a gym course.`,
+    techstack: "HTML, CSS, JavaScript",
+    previewLink: "https://pedrogontijo13.github.io/Camilao/",
+    githubLink: "https://github.com/PedroGontijo13/Camilao",
+  },
   {
     title: "Database - Crud",
     image: projectImage1,
