@@ -50,7 +50,7 @@ export const workDetails = [
     Duration: "Sep 2021 - Dec 2021",
   },
   {
-    Position: "Grocerys",
+    Position: "Groceries",
     Company: `East West Market`,
     Location: "Vancouver - BC, Canada",
     Type: "Full Time",
