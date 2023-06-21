@@ -31,7 +31,7 @@ export const personalDetails = {
   name: "Pedro Gontijo",
   tagline: "I'm a passionate full-stack developer",
   img: profile,
-  about: `Hello 👋, I'm Pedro Gontijo A passionate full-stack developer from Brazil living in Canada studying Web Development. Started self-taught studies in 2019 with a main focus on the web, starting with html and javascript. Currently I develop interfaces mainly with ReactJS and NodeJS. Mainly focused on the front end.`,
+  about: `Front-end developer with an extensive background in programming education and a passion for user experience and interaction design and strength in creative and strategic thinking. Learning and growing as a developer is important to me and I am currently working on 3+ front-end projects for my portfolio. I am excellent at working in teams and enjoy collaboration with peers and at this point in my career, I am looking to hone my skills and improve my technical abilities. I am proficient in developing interfaces using ReactJS and NodeJS. Seeking opportunities to contribute to a web development team and deliver high-quality technical results.`,
 };
 
 export const socialMediaUrl = {
@@ -49,6 +49,13 @@ export const workDetails = [
     Type: "Full Time",
     Duration: "Sep 2021 - Dec 2021",
   },
+  {
+    Position: "Grocerys",
+    Company: `East West Market`,
+    Location: "Vancouver - BC, Canada",
+    Type: "Full Time",
+    Duration: "Jun 2022 - Dec 2022",
+  },
 ];
 
 export const eduDetails = [
@@ -61,14 +68,14 @@ export const eduDetails = [
   },
   {
     Position: "Bachelor in Computer Science",
-    Company: `Puc Minas`,
+    Company: `Puc Minas University`,
     Location: "Belo Horizonte - MG, Brasil",
     Type: "Full Time",
     Duration: "July 2020 - Present",
   },
   {
     Position: "Web Developer - Co-op Term",
-    Company: `Cornerstone International Community`,
+    Company: `Cornerstone International College`,
     Location: "Vancouver - BC, Canada",
     Type: "Full Time",
     Duration: "May 2022 - Present",
