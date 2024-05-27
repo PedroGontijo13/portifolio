@@ -1,5 +1,4 @@
 import enterprise from "./assets/Enterprise.png";
-import profile from "./assets/profile.jpg";
 import html from "./assets/techstack/html.png";
 import css from "./assets/techstack/css.png";
 import sass from "./assets/techstack/sass.png";
@@ -30,7 +29,7 @@ export const logos = {
 export const personalDetails = {
   name: "Pedro Gontijo",
   tagline: "I'm a passionate full-stack developer",
-  img: profile,
+  img: "https://avatars.githubusercontent.com/u/70620630?v=4",
   about: `Front-end developer with an extensive background in programming education and a passion for user experience and interaction design and strength in creative and strategic thinking. Learning and growing as a developer is important to me and I am currently working on 3+ front-end projects for my portfolio. I am excellent at working in teams and enjoy collaboration with peers and at this point in my career, I am looking to hone my skills and improve my technical abilities. I am proficient in developing interfaces using ReactJS and NodeJS. Seeking opportunities to contribute to a web development team and deliver high-quality technical results.`,
 };
 
@@ -43,42 +42,42 @@ export const socialMediaUrl = {
 
 export const workDetails = [
   {
+    Position: "Font-end Software Developer",
+    Company: `Dti Digital`,
+    Location: "Belo Horizonte - MG, Brasil",
+    Type: "Part Time",
+    Duration: "Apr 2024 - Present",
+  },
+  {
     Position: "Hardware Maintenance",
     Company: `Freelance`,
     Location: "Belo Horizonte - MG, Brasil",
     Type: "Full Time",
     Duration: "Sep 2021 - Dec 2021",
-  },
-  {
-    Position: "Groceries",
-    Company: `East West Market`,
-    Location: "Vancouver - BC, Canada",
-    Type: "Full Time",
-    Duration: "Jun 2022 - Dec 2022",
-  },
+  }
 ];
 
 export const eduDetails = [
   {
-    Position: "Frontend Development",
-    Company: "Udemy, YouTube, Google, RocketSeat, Alura",
-    Location: "Online",
+    Position: "Web Developer - Co-op Term",
+    Company: `Cornerstone International College`,
+    Location: "Vancouver - BC, Canada",
     Type: "Full Time",
-    Duration: "Jan 2020 - Present",
+    Duration: "May 2022 - April 2024",
   },
   {
     Position: "Bachelor in Computer Science",
     Company: `Puc Minas University`,
     Location: "Belo Horizonte - MG, Brasil",
     Type: "Full Time",
-    Duration: "July 2020 - Present",
+    Duration: "July 2021 - Present",
   },
   {
-    Position: "Web Developer - Co-op Term",
-    Company: `Cornerstone International College`,
-    Location: "Vancouver - BC, Canada",
+    Position: "Frontend Development",
+    Company: "Udemy, YouTube, Google, RocketSeat, Alura",
+    Location: "Online",
     Type: "Full Time",
-    Duration: "May 2022 - Present",
+    Duration: "Jan 2020 - Present",
   },
 ];
 
@@ -156,5 +155,5 @@ export const projectDetails = [
 
 export const contactDetails = {
   email: "pedrotolentino2002@gmail.com",
-  phone: "+1 (236)-514-7081",
+  phone: "+55 31 99999-9894",
 };

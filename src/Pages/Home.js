@@ -82,7 +82,7 @@ function Home() {
       <div className="mt-5 md:mt-0 center">
         <img
           ref={imgRef}
-          className="w-1/2 md:ml-auto"
+          className="w-1/2 md:ml-auto rounded-full"
           src={img}
           alt="profile pic"
         />
