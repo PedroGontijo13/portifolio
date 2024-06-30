@@ -42,7 +42,7 @@ export const socialMediaUrl = {
 
 export const workDetails = [
   {
-    Position: "Font-end Software Developer",
+    Position: "Front-end Software Developer",
     Company: `Dti Digital`,
     Location: "Belo Horizonte - MG, Brasil",
     Type: "Part Time",
