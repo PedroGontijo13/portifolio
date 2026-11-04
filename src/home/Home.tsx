@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import "./home.css";
 import { ScrollTrigger, gsap, prefersReducedMotion } from "../motion";
-import { path, profile, shots, stack, type Shot } from "../data";
+import { path, profile, shots, stack, systems, type Shot, type System } from "../data";
 import { EaseLab } from "../book/components/Stack";
 
 const NAV = [
@@ -28,16 +28,26 @@ function Arrow() {
   );
 }
 
-function Record({ shot }: { shot: Shot }) {
+function Record({ shot }: { shot: Shot | System }) {
+  const href = "href" in shot ? shot.href : undefined;
   return (
-    <article className="record" aria-labelledby={`${shot.id}-t`}>
-      <a className="rec-shot" href={shot.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-        <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
-      </a>
+    <article className={`record${shot.img ? "" : " no-shot"}`} aria-labelledby={`${shot.id}-t`}>
+      {shot.img && (
+        <a
+          className="rec-shot"
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
+        </a>
+      )}
       <div className="rec-id">
         <h3 id={`${shot.id}-t`}>{shot.title}</h3>
         <p>{shot.blurb}</p>
-        <span className="sr-only">{shot.alt}</span>
+        {shot.alt && <span className="sr-only">{shot.alt}</span>}
       </div>
       <div className="rec-terms">
         <ul className="layers">
@@ -45,10 +55,14 @@ function Record({ shot }: { shot: Shot }) {
             <li key={l}>{l}</li>
           ))}
         </ul>
-        <a className="rec-link" href={shot.href} target="_blank" rel="noreferrer">
-          Open live site <Arrow />
-          <span className="sr-only"> (new tab)</span>
-        </a>
+        {href ? (
+          <a className="rec-link" href={href} target="_blank" rel="noreferrer">
+            Open live site <Arrow />
+            <span className="sr-only"> (new tab)</span>
+          </a>
+        ) : (
+          <p className="rec-note">{"note" in shot ? shot.note : ""}</p>
+        )}
       </div>
     </article>
   );
@@ -210,10 +224,13 @@ export default function Home() {
           <span className="marker" aria-hidden="true" />
           <div className="sec-intro">
             <h2 className="h2">Selected work</h2>
-            <p className="sub">Three live builds. Each one opens in a new tab.</p>
+            <p className="sub">Three live builds and one private system. Live builds open in a new tab.</p>
           </div>
           <div className="sec-body records">
             {shots.map((s) => (
+              <Record key={s.id} shot={s} />
+            ))}
+            {systems.map((s) => (
               <Record key={s.id} shot={s} />
             ))}
           </div>
@@ -250,7 +267,7 @@ export default function Home() {
           <div className="sec-intro">
             <h2 className="h2">Path</h2>
             <p className="sub">
-              From assembling computers in Belo Horizonte to co-founding a studio, with two years in Vancouver in between.
+              Two years studying in Vancouver, then front-end at DTI Digital, healthcare systems at MedSênior, and now co-founder of TVTech, my own web company.
             </p>
           </div>
           <ol className="sec-body floors">

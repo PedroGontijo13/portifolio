@@ -556,6 +556,16 @@ main {
   border-top: 0;
   padding-top: 0;
 }
+.record.no-shot {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
+}
+.rec-note {
+  margin-top: 18px;
+  color: var(--dp-color-ink-muted);
+  font-size: var(--dp-typography-metadata);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .rec-link {
   display: inline-flex;
   align-items: center;
@@ -863,6 +873,9 @@ main {
   }
   .rec-terms {
     grid-column: 1 / -1;
+  }
+  .record.no-shot {
+    grid-template-columns: minmax(0, 1fr);
   }
   .layers {
     display: flex;

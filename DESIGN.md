@@ -177,6 +177,7 @@ Square (radius 0). Fine 1px rules, clipped corners, occasional stepped edges. Th
 - **Layout:** broad horizontal row: grayscale image with clipped corner, then identity and terms, then layers and link. Details move beneath at 1050px, stack at 700px.
 - **Surface:** Plate fill, 1px Line border, no radius, no shadow.
 - **Hover:** edge brightens to Signal Green, immediately.
+- **No-link variant:** private systems have no live site; the link is replaced by a Metadata-size note ("Private repository. Walkthrough on request."),.
 
 ### Portrait (hero)
 - Right column of the opening: one 825x1024 portrait, grayscale with contrast 1.12, faint static scanlines, clipped top-right corner. A small cyan corner bracket and a short magenta bar sit just outside the clip. The photo crossfades gray to color on a 10s loop (5s each, 0.5s fade) so the color is noticed; hover pauses it, reduced-motion keeps it gray. Captioned "AI-generated portrait" in Metadata type.

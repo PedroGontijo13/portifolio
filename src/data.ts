@@ -51,6 +51,30 @@ export const shots: Shot[] = [
   },
 ];
 
+export type System = {
+  id: string;
+  title: string;
+  blurb: string;
+  img?: string;
+  alt?: string;
+  layers: string[];
+  note: string;
+};
+
+/** Private, back-end heavy builds with no live URL. Facts come from the repo README; nothing here is a metric. */
+export const systems: System[] = [
+  {
+    id: "garimpo",
+    title: "Garimpo",
+    blurb:
+      "Offer automation: captures promotions from public Telegram channels, extracts the deal with AI, converts the link to an affiliate link (Mercado Livre through browser automation, Amazon through a tag) and publishes to Telegram groups with quiet hours, a minimum interval and a daily limit. A separate worker reconnects on its own when the Telegram session stalls.",
+    img: "/shots/garimpo.jpg",
+    alt: "Garimpo dashboard overview with daily counters for captured, published, ignored and failed offers, and the three active connections",
+    layers: ["Next.js 15", "Payload CMS", "Postgres", "BullMQ + Redis", "Telegram", "Groq AI", "Playwright", "Docker"],
+    note: "Private repository. Walkthrough on request.",
+  },
+];
+
 export const stack = [
   { group: "Front end", items: ["React", "Next.js", "TypeScript", "GSAP", "Tailwind CSS", "Zustand", "Redux"] },
   { group: "Back end", items: ["Node.js", "Express", ".NET Core (C#)", "Python"] },
