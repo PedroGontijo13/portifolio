@@ -4,7 +4,7 @@ export const profile = {
   location: "Belo Horizonte, Brazil",
   email: "pedrotolentino2002@gmail.com",
   github: "https://github.com/PedroGontijo13",
-  linkedin: "https://www.linkedin.com/in/pedro-tolentino-b08989204/",
+  linkedin: "https://www.linkedin.com/in/pedro-gontijo-b08989204/",
   languages: ["Portuguese (native)", "English (fluent)", "Italian (fluent)"],
 };
 
