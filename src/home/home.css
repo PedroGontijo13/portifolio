@@ -562,7 +562,7 @@ main {
 .rec-note {
   margin-top: 18px;
   color: var(--dp-color-ink-muted);
-  font-size: var(--dp-typography-metadata);
+  font-size: var(--dp-typography-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

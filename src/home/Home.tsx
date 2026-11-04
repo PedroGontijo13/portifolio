@@ -33,16 +33,15 @@ function Record({ shot }: { shot: Shot | System }) {
   return (
     <article className={`record${shot.img ? "" : " no-shot"}`} aria-labelledby={`${shot.id}-t`}>
       {shot.img && (
-        <a
-          className="rec-shot"
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
-        </a>
+        href ? (
+          <a className="rec-shot" href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+            <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
+          </a>
+        ) : (
+          <div className="rec-shot" aria-hidden="true">
+            <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
+          </div>
+        )
       )}
       <div className="rec-id">
         <h3 id={`${shot.id}-t`}>{shot.title}</h3>
@@ -125,7 +124,10 @@ export default function Home() {
         });
       });
     }, root);
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      markers.forEach((m) => m.classList.remove("is-live"));
+    };
   }, []);
 
   const go = (id: string) => (e: React.MouseEvent) => {
