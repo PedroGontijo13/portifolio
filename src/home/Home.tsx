@@ -1,73 +1,67 @@
 import { useLayoutEffect, useRef } from "react";
-import "@fontsource/big-shoulders-stencil-display/800";
-import "@fontsource/dela-gothic-one/400.css";
-import "@fontsource-variable/hanken-grotesk/wght.css";
-import "@fontsource/martian-mono/400.css";
 import "./home.css";
 import { ScrollTrigger, gsap, prefersReducedMotion } from "../motion";
-import { path, profile, shots, stack, type Shot } from "../data";
+import { path, profile, shots, stack, systems, type Shot, type System } from "../data";
 import { EaseLab } from "../book/components/Stack";
-import { Rain } from "./Rain";
 
 const NAV = [
-  { id: "work", label: "Work", ja: "仕事" },
-  { id: "stack", label: "Stack", ja: "技術" },
-  { id: "path", label: "Path", ja: "経歴" },
-  { id: "contact", label: "Contact", ja: "連絡" },
+  { id: "work", label: "Work" },
+  { id: "stack", label: "Stack" },
+  { id: "path", label: "Path" },
+  { id: "contact", label: "Contact" },
 ];
 
 const NAME = ["PEDRO", "GONTIJO"];
 
-/** Neon tube flicker: dormant to lit in a few stuttering steps. */
-function ignite(el: Element | Element[] | null, delay = 0) {
-  if (!el) return;
-  gsap.to(el, {
-    delay,
-    keyframes: [
-      { "--lit": 1, duration: 0.05 },
-      { "--lit": 0.15, duration: 0.07 },
-      { "--lit": 0.95, duration: 0.05 },
-      { "--lit": 0.3, duration: 0.09 },
-      { "--lit": 1, duration: 0.06 },
-    ],
-  });
-}
-
-function Kanji({ text, hue }: { text: string; hue: "mag" | "cyan" }) {
-  return (
-    <div className="kanji" data-hue={hue} lang="ja" aria-hidden="true">
-      <span>{text}</span>
-    </div>
-  );
-}
+const facts = [
+  { k: "Role", v: profile.role },
+  { k: "Based in", v: profile.location },
+  { k: "Abroad", v: "2 years in Vancouver, Canada" },
+  { k: "Languages", v: profile.languages.map((l) => l.split(" (")[0]).join(", ") },
+];
 
 function Arrow() {
   return (
-    <svg className="arrow" viewBox="0 0 20 12" aria-hidden="true">
-      <path d="M1 6h16M12 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false">
+      <path d="M1 6h16M12 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" />
     </svg>
   );
 }
 
-function Sign({ shot, hue }: { shot: Shot; hue: "mag" | "cyan" }) {
+function Record({ shot }: { shot: Shot | System }) {
+  const href = "href" in shot ? shot.href : undefined;
   return (
-    <article className="sign" data-hue={hue} aria-labelledby={`${shot.id}-t`}>
-      <a className="sign-shot" href={shot.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-        <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
-      </a>
-      <div className="sign-body">
+    <article className={`record${shot.img ? "" : " no-shot"}`} aria-labelledby={`${shot.id}-t`}>
+      {shot.img && (
+        href ? (
+          <a className="rec-shot" href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+            <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
+          </a>
+        ) : (
+          <div className="rec-shot" aria-hidden="true">
+            <img src={shot.img} alt="" width={1440} height={720} loading="lazy" />
+          </div>
+        )
+      )}
+      <div className="rec-id">
         <h3 id={`${shot.id}-t`}>{shot.title}</h3>
         <p>{shot.blurb}</p>
-        <ul className="tubes">
+        {shot.alt && <span className="sr-only">{shot.alt}</span>}
+      </div>
+      <div className="rec-terms">
+        <ul className="layers">
           {shot.layers.map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
-        <a className="sign-link" href={shot.href} target="_blank" rel="noreferrer">
-          Open live site <Arrow />
-          <span className="sr-only"> (new tab)</span>
-        </a>
-        <span className="sr-only">{shot.alt}</span>
+        {href ? (
+          <a className="rec-link" href={href} target="_blank" rel="noreferrer">
+            Open live site <Arrow />
+            <span className="sr-only"> (new tab)</span>
+          </a>
+        ) : (
+          <p className="rec-note">{"note" in shot ? shot.note : ""}</p>
+        )}
       </div>
     </article>
   );
@@ -79,30 +73,61 @@ export default function Home() {
   useLayoutEffect(() => {
     if (!root.current) return;
     const reduce = prefersReducedMotion();
+    const markers = gsap.utils.toArray<HTMLElement>(".marker");
     const ctx = gsap.context(() => {
       if (reduce) {
-        gsap.set(".kanji, .sign, .h2, .ltr", { "--lit": 1 });
+        gsap.set(".rail-fill", { scaleY: 1 });
+        markers.forEach((m) => m.classList.add("is-live"));
         return;
       }
 
-      // Hero: tubes catch one after another.
-      ignite(gsap.utils.toArray(".hero .kanji"), 0.2);
-      gsap.utils.toArray<HTMLElement>(".ltr").forEach((el, i) => ignite(el, 0.35 + i * 0.07));
-      gsap.from(".hero .lede, .hero .hero-actions, .hero .status", {
-        opacity: 0,
-        y: 16,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.12,
-        delay: 1.0,
+      // Rail fills with scroll progress; markers go live as their section arrives.
+      gsap.fromTo(
+        ".rail-fill",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: { trigger: "main", start: "top top", end: "bottom bottom", scrub: true },
+        },
+      );
+      gsap.utils.toArray<HTMLElement>("main .sec").forEach((sec) => {
+        const m = sec.querySelector(".marker");
+        if (!m) return;
+        ScrollTrigger.create({
+          trigger: sec,
+          start: "top 70%",
+          once: true,
+          onEnter: () => m.classList.add("is-live"),
+        });
       });
 
-      // Each district sign lights as it enters.
-      gsap.utils.toArray<HTMLElement>(".district:not(.hero) .kanji, .sign, .h2").forEach((el) => {
-        ScrollTrigger.create({ trigger: el, start: "top 82%", once: true, onEnter: () => ignite(el) });
+      // Hero: name locks in letter by letter, then the rest follows.
+      gsap.from(".ltr", { opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.04, delay: 0.15 });
+      gsap.from(".hero .portrait, .hero .lede, .hero .status, .hero .hero-actions, .hero .facts", {
+        opacity: 0,
+        y: 12,
+        duration: 0.55,
+        ease: "power3.out",
+        stagger: 0.1,
+        delay: 0.7,
+      });
+
+      // Work records arrive once, as they scroll in.
+      gsap.utils.toArray<HTMLElement>(".record").forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 14,
+          duration: 0.5,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
       });
     }, root);
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      markers.forEach((m) => m.classList.remove("is-live"));
+    };
   }, []);
 
   const go = (id: string) => (e: React.MouseEvent) => {
@@ -119,7 +144,6 @@ export default function Home() {
 
   return (
     <div className="home" ref={root}>
-      <Rain />
       <a className="skip" href="#work">
         Skip to work
       </a>
@@ -132,9 +156,6 @@ export default function Home() {
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>
               {n.label}
-              <span lang="ja" aria-hidden="true">
-                {n.ja}
-              </span>
             </a>
           ))}
         </nav>
@@ -144,66 +165,89 @@ export default function Home() {
       </header>
 
       <main>
-        <section id="top" className="district hero">
-          <Kanji text="開発者" hue="mag" />
-          <div className="district-body">
-            <h1 className="name" aria-label={profile.name}>
-              {NAME.map((line) => (
-                <span className="name-line" aria-hidden="true" key={line}>
-                  {[...line].map((ch, i) => (
-                    <span className="ltr" key={i}>
-                      {ch}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </h1>
-            <p className="lede">
-              {profile.role} building fast, animated interfaces in React and TypeScript, with Node and .NET behind them.
-            </p>
-            <p className="status">
-              <i aria-hidden="true" />
-              Open to remote roles, paid in USD. {profile.location}, with two years in Vancouver.
-            </p>
-            <div className="hero-actions">
-              <a className="cta" href={`mailto:${profile.email}`}>
-                Email me
-              </a>
-              <a className="quiet" href={profile.github} target="_blank" rel="noreferrer">
-                GitHub
-              </a>
-              <a className="quiet" href={profile.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
-              </a>
+        <div className="rail" aria-hidden="true">
+          <i className="rail-fill" />
+        </div>
+
+        <section id="top" className="sec hero">
+          <span className="marker" aria-hidden="true" />
+          <div className="hero-top">
+            <div className="hero-copy">
+              <h1 className="name" aria-label={profile.name}>
+                {NAME.map((line) => (
+                  <span className="name-line" aria-hidden="true" key={line}>
+                    {[...line].map((ch, i) => (
+                      <span className="ltr" key={i}>
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </h1>
+              <p className="lede">
+                {profile.role} building fast, animated interfaces in React and TypeScript, with Node and .NET behind them.
+              </p>
+              <p className="status">
+                <i aria-hidden="true" />
+                Open to remote roles, paid in USD.
+              </p>
+              <div className="hero-actions">
+                <a className="cta" href={`mailto:${profile.email}`}>
+                  Email me
+                </a>
+                <a className="quiet" href={profile.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+                <a className="quiet" href={profile.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              </div>
             </div>
+            <figure className="portrait">
+              <div className="portrait-frame">
+              <div className="portrait-img">
+                <img src="/pedro.jpg" alt="Portrait of Pedro Gontijo in a dark techwear jacket against a night skyline" width={825} height={1024} fetchPriority="high" />
+              </div>
+              </div>
+              <figcaption>AI-generated portrait</figcaption>
+            </figure>
+          </div>
+          <dl className="facts">
+            {facts.map((f) => (
+              <div key={f.k}>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="work" className="sec">
+          <span className="marker" aria-hidden="true" />
+          <div className="sec-intro">
+            <h2 className="h2">Selected work</h2>
+            <p className="sub">Three live builds and one private system. Live builds open in a new tab.</p>
+          </div>
+          <div className="sec-body records">
+            {shots.map((s) => (
+              <Record key={s.id} shot={s} />
+            ))}
+            {systems.map((s) => (
+              <Record key={s.id} shot={s} />
+            ))}
           </div>
         </section>
 
-        <section id="work" className="district">
-          <Kanji text="仕事" hue="cyan" />
-          <div className="district-body">
-            <h2 className="h2 tube-title" data-hue="cyan">
-              Selected work
-            </h2>
-            <p className="sub">Three live builds. Each one opens in a new tab.</p>
-            <div className="signs">
-              {shots.map((s, i) => (
-                <Sign key={s.id} shot={s} hue={i % 2 ? "mag" : "cyan"} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="stack" className="district">
-          <Kanji text="技術" hue="mag" />
-          <div className="district-body">
-            <h2 className="h2 tube-title" data-hue="mag">
-              Stack
-            </h2>
+        <section id="stack" className="sec">
+          <span className="marker" aria-hidden="true" />
+          <div className="sec-intro">
+            <h2 className="h2">Stack</h2>
             <p className="sub">
               Motion is part of how I build, not a layer on top. Pick an easing and watch the same curve drive the ball
               and the graph.
             </p>
+          </div>
+          <div className="sec-body">
             <EaseLab />
             <dl className="groups">
               {stack.map((g) => (
@@ -220,38 +264,41 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="path" className="district">
-          <Kanji text="経歴" hue="cyan" />
-          <div className="district-body">
-            <h2 className="h2 tube-title" data-hue="cyan">
-              Path
-            </h2>
+        <section id="path" className="sec">
+          <span className="marker" aria-hidden="true" />
+          <div className="sec-intro">
+            <h2 className="h2">Path</h2>
             <p className="sub">
-              From assembling computers in Belo Horizonte to co-founding a studio, with two years in Vancouver in between.
+              Two years studying in Vancouver, then front-end at DTI Digital, healthcare systems at MedSênior, and now co-founder of TVTech, my own web company.
             </p>
-            <ol className="floors">
-              {path.map((p) => (
-                <li key={`${p.where}-${p.what}`}>
-                  <span className="when">{p.when}</span>
-                  <h3>{p.what}</h3>
-                  <p className="where">{p.where}</p>
-                  <p>{p.note}</p>
-                </li>
-              ))}
-            </ol>
           </div>
+          <ol className="sec-body floors">
+            {path.map((p) => (
+              <li key={`${p.where}-${p.what}`}>
+                <span className="when">{p.when}</span>
+                <h3>{p.what}</h3>
+                <p className="where">{p.where}</p>
+                <p>{p.note}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="contact" className="district contact">
-          <Kanji text="連絡" hue="mag" />
-          <div className="district-body">
-            <h2 className="h2 tube-title" data-hue="mag">
-              Let's work together
-            </h2>
+        <section id="contact" className="sec contact">
+          <span className="marker" aria-hidden="true" />
+          <h2 className="h2 statement">Let's work together</h2>
+          <div className="sec-intro">
             <p className="sub">I'm looking for a remote full stack or front-end role. The fastest way to reach me is email.</p>
+          </div>
+          <div className="sec-body">
             <a className="big-mail" href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
+            <div className="hero-actions">
+              <a className="cta" href={`mailto:${profile.email}`}>
+                Email me
+              </a>
+            </div>
             <ul className="langs">
               {profile.languages.map((l) => (
                 <li key={l}>{l}</li>
@@ -260,6 +307,53 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <footer className="dir">
+        <div className="dir-grid">
+          <div>
+            <h2 className="dir-h">Contact</h2>
+            <ul>
+              <li>
+                <a href={`mailto:${profile.email}`}>Email</a>
+              </li>
+              <li>
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="dir-h">Sections</h2>
+            <ul>
+              {NAV.map((n) => (
+                <li key={n.id}>
+                  <a href={`#${n.id}`} onClick={go(n.id)}>
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="dir-h">Based in</h2>
+            <p>{profile.location}</p>
+          </div>
+          <div>
+            <h2 className="dir-h">Languages</h2>
+            <ul>
+              {profile.languages.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

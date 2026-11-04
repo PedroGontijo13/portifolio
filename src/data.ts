@@ -4,7 +4,7 @@ export const profile = {
   location: "Belo Horizonte, Brazil",
   email: "pedrotolentino2002@gmail.com",
   github: "https://github.com/PedroGontijo13",
-  linkedin: "https://www.linkedin.com/in/pedro-tolentino-b08989204/",
+  linkedin: "https://www.linkedin.com/in/pedro-gontijo-b08989204/",
   languages: ["Portuguese (native)", "English (fluent)", "Italian (fluent)"],
 };
 
@@ -48,6 +48,30 @@ export const shots: Shot[] = [
     img: "/shots/ecogoldoficial.png",
     alt: "EcoGold homepage: headline about turning jewelry into financial freedom beside a model wearing gold rings and chains",
     layers: ["React", "Figma MCP", "Appraisal booking", "WhatsApp contact"],
+  },
+];
+
+export type System = {
+  id: string;
+  title: string;
+  blurb: string;
+  img?: string;
+  alt?: string;
+  layers: string[];
+  note: string;
+};
+
+/** Private, back-end heavy builds with no live URL. Facts come from the repo README; nothing here is a metric. */
+export const systems: System[] = [
+  {
+    id: "garimpo",
+    title: "Garimpo",
+    blurb:
+      "Offer automation: captures promotions from public Telegram channels, extracts the deal with AI, converts the link to an affiliate link (Mercado Livre through browser automation, Amazon through a tag) and publishes to Telegram groups with quiet hours, a minimum interval and a daily limit. A separate worker reconnects on its own when the Telegram session stalls.",
+    img: "/shots/garimpo.jpg",
+    alt: "Garimpo dashboard overview with daily counters for captured, published, ignored and failed offers, and the three active connections",
+    layers: ["Next.js 15", "Payload CMS", "Postgres", "BullMQ + Redis", "Telegram", "Groq AI", "Playwright", "Docker"],
+    note: "Private repository. Walkthrough on request.",
   },
 ];
 
