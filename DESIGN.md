@@ -19,6 +19,12 @@ typography:
     fontWeight: 600
     lineHeight: 0.88
     letterSpacing: "-0.03em"
+  display-mobile:
+    fontFamily: "Cyberpunk Plex Sans, IBM Plex Sans, sans-serif"
+    fontSize: "clamp(46px, 17vw, 96px)"
+    fontWeight: 600
+    lineHeight: 0.88
+    letterSpacing: "-0.03em"
   headline:
     fontFamily: "Cyberpunk Plex Sans, IBM Plex Sans, sans-serif"
     fontSize: "clamp(34px, 5.2vw, 72px)"
@@ -136,7 +142,7 @@ A near-black field lit by one green signal, with two interference colors held in
 **Character:** A rational grotesque at poster scale against a typewriter-dense mono. The contrast is scale and case, not novelty.
 
 ### Hierarchy
-- **Display** (600, clamp(46px, 12.4vw, 138px), 0.88, -0.03em, uppercase): the name in the opening viewport. 68px minimum above 700px wide.
+- **Display** (600, clamp(46px, 12.4vw, 138px), 0.88, -0.03em, uppercase): the name in the opening viewport. 68px minimum above 700px wide; below 700px it is clamp(46px, 17vw, 96px) so GONTIJO fills the row.
 - **Headline** (600, clamp(34px, 5.2vw, 72px), 0.95, -0.03em, uppercase): section titles and the closing statement.
 - **Statement** (600, clamp(46px, 10.5vw, 150px), 0.88, -0.03em, uppercase, Signal Green): the closing line only.
 - **Lede** (400, clamp(15px, 1.5vw, 18px), 1.65, Ink): the opening paragraph under the name.
@@ -181,7 +187,7 @@ Square (radius 0). Fine 1px rules, clipped corners, occasional stepped edges. Th
 
 ### Portrait (hero)
 - Right column of the opening: one 825x1024 portrait, grayscale with contrast 1.12, faint static scanlines, clipped top-right corner. A small cyan corner bracket and a short magenta bar sit just outside the clip. The photo crossfades gray to color on a 10s loop (5s each, 0.5s fade) so the color is noticed; hover pauses it, reduced-motion keeps it gray. Captioned "AI-generated portrait" in Metadata type.
-- Below 700px it moves above the name at 54vw (max 210px).
+- Below 700px the opening reorders to name (17vw, max 96px), then the portrait as a full-width 8:5 crop on the face, then lede, status and actions. The Email button spans the row; GitHub and LinkedIn share the next row.
 
 ### Matrix (stack)
 - Open ruled cells separated by 1px Line rules; group label in Metadata, items in Body.
