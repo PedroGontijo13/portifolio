@@ -1,3 +1,6 @@
-/node_modules
-/package-lock.json
-/build
+node_modules
+dist
+.DS_Store
+*.tsbuildinfo
+.impeccable/questions
+.impeccable/review
