@@ -943,8 +943,9 @@ main {
     width: 100%;
   }
   .portrait-img img {
-    aspect-ratio: 8 / 5;
-    object-position: 50% 18%;
+    /* Square crop: the new portrait is a close headshot, a wide crop cut the face. */
+    aspect-ratio: 1 / 1;
+    object-position: 50% 20%;
   }
   .lede {
     order: 3;
