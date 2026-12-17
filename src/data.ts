@@ -84,30 +84,13 @@ export const stack = [
   { group: "AI-assisted dev", items: ["Claude Code", "GitHub Copilot", "Cursor"] },
 ];
 
+// Chronological: oldest first, current role last.
 export const path = [
   {
-    when: "2025 –",
-    what: "Co-founder and CTO",
-    where: "TVTech",
-    note: "Custom web systems for clients. I own architecture, development and delivery in React, TypeScript and Node.js.",
-  },
-  {
-    when: "2025",
-    what: "Full Stack Developer",
-    where: "MedSênior",
-    note: "React, TypeScript and .NET Core systems in healthcare.",
-  },
-  {
-    when: "2025",
-    what: "Automation Manager",
-    where: "Plugue",
-    note: "Startup. Automation and conversational integrations.",
-  },
-  {
-    when: "2024",
-    what: "Front-end Developer",
-    where: "DTI Digital",
-    note: "Figma to React and Next.js for international brands, accessibility testing and flow-visualization plugins.",
+    when: "2021 –",
+    what: "B.Sc. Information Systems",
+    where: "PUC Minas, Belo Horizonte",
+    note: "Java, data structures, databases and web development.",
   },
   {
     when: "2022 – 2024",
@@ -116,10 +99,28 @@ export const path = [
     note: "Front end, back end, React, Node and Next.js.",
   },
   {
-    when: "2021 –",
-    what: "B.Sc. Information Systems",
-    where: "PUC Minas, Belo Horizonte",
-    note: "Java, data structures, databases and web development.",
+    when: "2024",
+    what: "Front-end Developer",
+    where: "DTI Digital",
+    note: "Figma to React and Next.js for international brands, accessibility testing and flow-visualization plugins.",
+  },
+  {
+    when: "2025",
+    what: "Automation Manager",
+    where: "Plugue",
+    note: "Startup. Automation and conversational integrations.",
+  },
+  {
+    when: "2025",
+    what: "Full Stack Developer",
+    where: "MedSênior",
+    note: "React, TypeScript and .NET Core systems in healthcare.",
+  },
+  {
+    when: "2025 –",
+    what: "Co-founder and CTO",
+    where: "TVTech",
+    note: "Custom web systems for clients. I own architecture, development and delivery in React, TypeScript and Node.js.",
   },
 ];
 

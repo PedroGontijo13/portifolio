@@ -747,6 +747,10 @@ main {
   background: var(--dp-color-ground);
   border: 1px solid var(--dp-color-accent);
 }
+/* The last stop is the current one: filled marker. */
+.floors li:last-child::after {
+  background: var(--dp-color-accent);
+}
 .floors .when {
   display: block;
   color: var(--dp-color-ink-muted);
