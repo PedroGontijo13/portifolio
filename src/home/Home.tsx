@@ -5,9 +5,9 @@ import { path, profile, shots, stack, systems, type Shot, type System } from "..
 import { EaseLab } from "../book/components/Stack";
 
 const NAV = [
+  { id: "path", label: "Path" },
   { id: "work", label: "Work" },
   { id: "stack", label: "Stack" },
-  { id: "path", label: "Path" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -206,10 +206,10 @@ export default function Home() {
             <figure className="portrait">
               <div className="portrait-frame">
               <div className="portrait-img">
-                <img src="/pedro.jpg" alt="Portrait of Pedro Gontijo in a dark techwear jacket against a night skyline" width={825} height={1024} fetchPriority="high" />
+                <img src="/pedro.jpg" alt="Portrait of Pedro Gontijo in a black techwear jacket against a night skyline" width={825} height={1024} fetchPriority="high" />
               </div>
               </div>
-              <figcaption>AI-generated portrait</figcaption>
+              <figcaption>AI-edited portrait</figcaption>
             </figure>
           </div>
           <dl className="facts">
@@ -220,6 +220,26 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section id="path" className="sec">
+          <span className="marker" aria-hidden="true" />
+          <div className="sec-intro">
+            <h2 className="h2">Path</h2>
+            <p className="sub">
+              Two years studying in Vancouver, then front-end at DTI Digital, healthcare systems at MedSênior, and now co-founder of TVTech, my own web company.
+            </p>
+          </div>
+          <ol className="sec-body floors">
+            {path.map((p) => (
+              <li key={`${p.where}-${p.what}`}>
+                <span className="when">{p.when}</span>
+                <h3>{p.what}</h3>
+                <p className="where">{p.where}</p>
+                <p>{p.note}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="work" className="sec">
@@ -262,26 +282,6 @@ export default function Home() {
               ))}
             </dl>
           </div>
-        </section>
-
-        <section id="path" className="sec">
-          <span className="marker" aria-hidden="true" />
-          <div className="sec-intro">
-            <h2 className="h2">Path</h2>
-            <p className="sub">
-              Two years studying in Vancouver, then front-end at DTI Digital, healthcare systems at MedSênior, and now co-founder of TVTech, my own web company.
-            </p>
-          </div>
-          <ol className="sec-body floors">
-            {path.map((p) => (
-              <li key={`${p.where}-${p.what}`}>
-                <span className="when">{p.when}</span>
-                <h3>{p.what}</h3>
-                <p className="where">{p.where}</p>
-                <p>{p.note}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section id="contact" className="sec contact">
