@@ -592,13 +592,8 @@ main {
   transform: translateX(4px);
 }
 
-/* ---------- ease lab ---------- */
+/* ---------- lab controls (card entrances) ---------- */
 
-.lab {
-  padding: 22px;
-  background: var(--dp-color-plate);
-  border: var(--dp-border-hairline) solid var(--dp-color-line);
-}
 .lab-controls {
   display: flex;
   flex-wrap: wrap;
@@ -634,46 +629,6 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.lab-stage {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
-  margin-top: 24px;
-}
-.lab-graph {
-  display: block;
-  width: 200px;
-  height: 140px;
-  overflow: visible;
-}
-.lab-box {
-  fill: none;
-  stroke: var(--dp-color-line);
-}
-.lab-curve {
-  fill: none;
-  stroke: var(--dp-color-accent);
-  stroke-width: 2.2;
-  stroke-linejoin: miter;
-}
-.lab-dot {
-  fill: var(--dp-color-ink);
-}
-.lab-track {
-  position: relative;
-  height: 56px;
-  border-bottom: 2px solid var(--dp-color-control-line);
-}
-.lab-ball {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 0;
-  background: var(--dp-color-accent);
-}
 .lab-code {
   margin-top: 20px;
 }
@@ -683,40 +638,98 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* ---------- stack matrix ---------- */
+/* ---------- stack cards ---------- */
 
-.groups {
+.scards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 40px;
-  border-top: var(--dp-border-hairline) solid var(--dp-color-line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
 }
-.group {
+.scard {
+  position: relative;
   min-width: 0;
-  padding: 18px 22px 20px 0;
+  background: var(--dp-color-plate);
+  border: var(--dp-border-hairline) solid var(--dp-color-line);
+  /* The Deal entrance turns the card over: the content hides while it faces away. */
+  transform-style: preserve-3d;
+}
+.scard-in {
+  padding: 20px 20px 22px;
+  backface-visibility: hidden;
+}
+.scard h3 {
+  margin: 0;
+  padding-bottom: 12px;
   border-bottom: var(--dp-border-hairline) solid var(--dp-color-line);
-}
-.group:nth-child(odd) {
-  border-right: var(--dp-border-hairline) solid var(--dp-color-line);
-}
-.group:nth-child(even) {
-  padding-left: 22px;
-  padding-right: 0;
-}
-.groups dt {
-  color: var(--dp-color-ink-muted);
-  font-size: var(--dp-typography-metadata);
-  letter-spacing: 0.08em;
+  font: 600 clamp(17px, 1.5vw, 21px) / 1.1 var(--dp-typography-display);
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-}
-.groups dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 16px;
-  margin-top: 8px;
-}
-.groups dd span {
   color: var(--dp-color-ink);
+}
+.scard ul {
+  margin-top: 12px;
+}
+.scard li {
+  color: var(--dp-color-ink-body);
+  line-height: 1.75;
+}
+/* Entrance-only layers: invisible unless a timeline is driving them. */
+.scard-edge {
+  position: absolute;
+  background: var(--dp-color-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.scard-edge[data-e="t"] {
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 1px;
+  transform-origin: 0 50%;
+}
+.scard-edge[data-e="r"] {
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  width: 1px;
+  transform-origin: 50% 0;
+}
+.scard-edge[data-e="b"] {
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 1px;
+  transform-origin: 100% 50%;
+}
+.scard-edge[data-e="l"] {
+  top: -1px;
+  left: -1px;
+  bottom: -1px;
+  width: 1px;
+  transform-origin: 50% 100%;
+}
+.scard-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--dp-color-accent);
+  box-shadow: 0 0 6px var(--dp-color-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.scard-slats {
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  pointer-events: none;
+}
+.scard-slats i {
+  background: var(--dp-color-control-line);
+  transform: scaleX(0);
 }
 
 /* ---------- path track ---------- */
@@ -860,6 +873,9 @@ main {
 /* ---------- 1050 ---------- */
 
 @media (max-width: 1050px) {
+  .scards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   :root {
     --dp-spacing-column-gap: 34px;
   }
@@ -995,21 +1011,11 @@ main {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .lab {
-    padding: 16px;
+  .lab-play {
+    margin-left: 0;
   }
-  .lab-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  .groups {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .group:nth-child(odd) {
-    border-right: 0;
-  }
-  .group:nth-child(even) {
-    padding-left: 0;
+  .scard-in {
+    padding: 16px 16px 18px;
   }
   .contact .statement {
     margin-bottom: 28px;
@@ -1021,6 +1027,9 @@ main {
 }
 
 @media (max-width: 460px) {
+  .scards {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .bar nav {
     gap: 10px;
   }
