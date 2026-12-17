@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 import "./home.css";
 import { ScrollTrigger, gsap, prefersReducedMotion } from "../motion";
-import { path, profile, shots, stack, systems, type Shot, type System } from "../data";
-import { EaseLab } from "../book/components/Stack";
+import { path, profile, shots, systems, type Shot, type System } from "../data";
+import { StackCards } from "./StackCards";
 
 const NAV = [
   { id: "path", label: "Path" },
@@ -263,24 +263,12 @@ export default function Home() {
           <div className="sec-intro">
             <h2 className="h2">Stack</h2>
             <p className="sub">
-              Motion is part of how I build, not a layer on top. Pick an easing and watch the same curve drive the ball
-              and the graph.
+              Motion is part of how I build, not a layer on top. Pick an entrance and watch the same six cards
+              arrive a different way.
             </p>
           </div>
           <div className="sec-body">
-            <EaseLab />
-            <dl className="groups">
-              {stack.map((g) => (
-                <div className="group" key={g.group}>
-                  <dt>{g.group}</dt>
-                  <dd>
-                    {g.items.map((it) => (
-                      <span key={it}>{it}</span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <StackCards />
           </div>
         </section>
 

@@ -99,7 +99,7 @@ components:
 
 One thin green line runs down the page and every section hangs a small square marker on it. The ground is nearly black, headings are hard white uppercase, and everything that explains itself (copy, metadata, controls) is set in dense monospace. Cyan and magenta appear only as tiny static offsets at the edge of a short display word, a corner, or a fracture in a diagram. They never move and never touch body copy.
 
-The page is dense but ruled, not boxed: fine 1px lines, square geometry, clipped corners, and horizontal records instead of rounded cards. The motion language from the earlier build is kept (smooth scroll-to, hero lock-in, scroll-linked rail, ease lab), but nothing flickers, glitches, or shifts color on a timer.
+The page is dense but ruled, not boxed: fine 1px lines, square geometry, clipped corners, and horizontal records instead of rounded cards. The motion language from the earlier build is kept (smooth scroll-to, hero lock-in, scroll-linked rail, card entrances on request), but nothing flickers, glitches, or shifts color on a timer.
 
 **Key Characteristics:**
 - Near-black ground with a single electric green accent for rails, primary actions, signals and selected states.
@@ -124,7 +124,7 @@ A near-black field lit by one green signal, with two interference colors held in
 - **Ink** (#f8fffa): headings and primary text.
 - **Ink Body** (#d3dbd5): paragraphs and record copy.
 - **Ink Muted** (#c2cbc5): metadata, captions, secondary labels.
-- **Plate** (#090e0b): slightly raised dark field behind records and the ease lab.
+- **Plate** (#090e0b): slightly raised dark field behind records and the stack cards.
 - **Line** (#304c3b): hairline rules and the dormant rail.
 - **Control Line** (#659579): borders of interactive controls.
 
@@ -186,17 +186,19 @@ Square (radius 0). Fine 1px rules, clipped corners, occasional stepped edges. Th
 - **No-link variant:** private systems have no live site; the link is replaced by a Metadata-size note ("Private repository. Walkthrough on request."),.
 
 ### Portrait (hero)
-- Right column of the opening: one 825x1024 portrait, grayscale with contrast 1.12, faint static scanlines, clipped top-right corner. A small cyan corner bracket and a short magenta bar sit just outside the clip. The photo crossfades gray to color on a 10s loop (5s each, 0.5s fade) so the color is noticed; hover pauses it, reduced-motion keeps it gray. Captioned "AI-generated portrait" in Metadata type.
-- Below 700px the opening reorders to name (17vw, max 96px), then the portrait as a full-width 8:5 crop on the face, then lede, status and actions. The Email button spans the row; GitHub and LinkedIn share the next row.
+- Right column of the opening: one 825x1024 portrait, grayscale with contrast 1.12, faint static scanlines, clipped top-right corner. A small cyan corner bracket and a short magenta bar sit just outside the clip. The photo crossfades gray to color on a 10s loop (5s each, 0.5s fade) so the color is noticed; hover pauses it, reduced-motion keeps it gray. Captioned "AI-edited portrait" in Metadata type.
+- Below 700px the opening reorders to name (17vw, max 96px), then the portrait as a full-width square crop on the face, then lede, status and actions. The Email button spans the row; GitHub and LinkedIn share the next row.
 
-### Matrix (stack)
-- Open ruled cells separated by 1px Line rules; group label in Metadata, items in Body.
+### Cards (stack)
+- Six square cards (one per stack group) in a 3-column grid (2 at 1050px, 1 at 460px): Plate fill, 1px Line border, group name in uppercase display over a hairline, items in Body.
+- A row of square radio buttons picks the entrance (Deal, Unfold, Scan, Shutter, Assemble) and Replay runs it again. The first entrance plays once when the section scrolls in; every other run answers a click.
+- Entrances are GSAP timelines over the same DOM. Green appears only as the traced outline and the scan line while an entrance runs. When a timeline ends, all inline styles are cleared. Reduced motion shows the cards at rest.
 
 ### Process (path)
 - Rows hang off a vertical 1px track with square markers; the year is the marker label.
 
-### Ease Lab
-- Plate field, square radio buttons in Control Line, selected state filled Signal Green with Ground text.
+### Lab controls
+- Square radio buttons in Control Line, selected state filled Signal Green with Ground text.
 
 ### Navigation
 - Fixed bar on Ground with a 1px Line bottom rule; uppercase mono links; outlined Email button.
